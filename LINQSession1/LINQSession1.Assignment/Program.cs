@@ -88,14 +88,15 @@ namespace LINQSession1.Assignment
 
             #endregion
 
-            #region Q8-Wrong
+            #region Q8
 
-            //var products = ProductList.OrderBy(p => p.Category).OrderByDescending(p => p.UnitPrice);
+            //var products = ProductList.OrderBy(p => p.Category).ThenByDescending(p => p.UnitPrice);
 
-            //foreach (var product in products)
+            //foreach (var item in products)
             //{
-            //    Console.WriteLine($"{product.Category} - {product.UnitPrice}");
+            //    Console.WriteLine($"{item.Category} - {item.UnitPrice}");
             //}
+
             #endregion
 
             #region Q9
@@ -113,14 +114,39 @@ namespace LINQSession1.Assignment
 
             #region Q10 
 
-           
+            //var products = from c in CustomerList
+            //               from o in c.Orders
+            //               where o.OrderDate.Year >= 1997
+            //               select new { c.CustomerID , o.OrderDate};
+
+            //foreach (var item in products)
+            //{
+            //    Console.WriteLine(item);
+            //}
             #endregion
 
+            #region Q11
 
+            //var products = ProductList.Select((p, i) => new { p.ProductName, Position = i });
 
+            //foreach (var item in products)
+            //{
+            //    Console.WriteLine(item);
+            //}
 
+            #endregion
 
-            
+            #region Q12
+
+            //string[] Arr = { "aPPLE", "AbAcUs", "bRaNcH", "BlUeBeRrY", "ClOvEr", "cHeRry" };
+
+            //var sortedWords = Arr.OrderBy(word => word.Length).ThenBy(word => word.ToLower());
+
+            //foreach (var item in sortedWords)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
         }
     }
 }
